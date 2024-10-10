@@ -1,0 +1,23 @@
+/*
+ *   Copyright (c) 2024 2023 Celadon Development LLC
+ *   All rights reserved.
+ *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
+ */
+
+@mixin heading-style($font-size: 56px, $font-weight: 900) {
+  font-family: "Roboto Flex", sans-serif;
+  font-size: $font-size;
+  font-style: normal;
+  font-weight: $font-weight;
+  line-height: 110%; /* 61.6px для font-size: 56px */
+}
+
+@mixin desk-body-style($font-size: 24px, $font-weight: 700) {
+  font-family: "Roboto Flex", sans-serif;
+  font-size: $font-size;
+  font-style: normal;
+  font-weight: $font-weight;
+  line-height: 130%; /* 31.2px */
+}
+
+$desktop-width: 902px;

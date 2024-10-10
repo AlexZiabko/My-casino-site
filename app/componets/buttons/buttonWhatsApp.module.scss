@@ -1,0 +1,91 @@
+/*
+ *   Copyright (c) 2024 2023 Celadon Development LLC
+ *   All rights reserved.
+ *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
+ */
+@import "../../styles/mixins.scss";
+
+.buttonWhatsApp {
+  display: flex;
+  height: 80px;
+  min-width: 180px;
+  max-height: 116px;
+  padding: 24px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 50px;
+  border: 4px solid var(--icon-primary);
+  background: var(--btn-pink);
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+
+  .animationText {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .bntText {
+      color: #fff;
+      text-align: center;
+      @include desk-body-style(24px, 800);
+      transform: translateY(0);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .bntText2 {
+      position: absolute;
+      color: var(--btn-pink);
+      text-align: center;
+      @include desk-body-style(24px, 800);
+      transform: translateY(30px);
+      transition: transform 0.2s ease-in-out;
+    }
+  }
+}
+
+.buttonWhatsApp:hover,
+.buttonWhatsApp:focus {
+  border: 4px solid var(--btn-pink);
+  background: var(--icon-primary);
+  transition: all 0.2s ease-in-out;
+
+  .animationText {
+    .bntText {
+      color: #fff;
+      text-align: center;
+      @include desk-body-style(24px, 800);
+      transform: translateY(-30px);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .bntText2 {
+      position: absolute;
+      color: var(--btn-pink);
+      text-align: center;
+      @include desk-body-style(24px, 800);
+      transform: translateY(0);
+      transition: transform 0.2s ease-in-out;
+    }
+  }
+}
+
+@media (width < $desktop-width) {
+  .buttonWhatsApp,
+  .buttonWhatsApp:hover {
+    height: 64px;
+    padding: 10px 20px 10px 15px;
+    gap: 10px;
+
+    .animationText {
+      .bntText {
+        @include desk-body-style(20px, 800);
+      }
+
+      .bntText2 {
+        @include desk-body-style(20px, 800);
+      }
+    }
+  }
+}
