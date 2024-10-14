@@ -1,0 +1,47 @@
+# Используем Docker-образ с Node.js для выполнения сборки
+image: node:18
+
+# Определяем кэш для ускорения последующих сборок
+cache:
+  paths:
+    - node_modules/
+
+# Стейджи выполнения
+stages:
+  - install
+  - build
+  - deploy
+
+# Устанавливаем зависимости
+install:
+  stage: install
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
+
+# Выполняем сборку
+build:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - .next
+  only:
+    - main
+
+# Стейдж деплоя (замени на свои настройки деплоя)
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to production..."
+    # Добавь скрипты для деплоя на сервер или в облако
+  only:
+    - main
+
