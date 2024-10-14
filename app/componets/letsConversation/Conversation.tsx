@@ -8,6 +8,7 @@ import GameCard from "../gameCard/GameCard";
 import styles from "./conversation.module.scss";
 import Triangle from "../../assets/triangleIcon.svg";
 import Cross from "../../assets/Xicon.svg";
+import ButtonWhatsApp from "../buttons/ButtonWhatsApp";
 
 const Conversation = () => {
   return (
@@ -16,11 +17,12 @@ const Conversation = () => {
         <div className={styles.conversationTitle}>
           Let’s start a conversation
         </div>
-        <div className={styles.conversationSubtitle}>
+        <div className={styles.conversationSubTitle}>
           Would you like to start conversation with Gameswiss in any field? Drop
           us a line!
         </div>
       </div>
+      <ButtonWhatsApp />
     </div>
   );
 };
