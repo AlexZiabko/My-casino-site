@@ -4,10 +4,10 @@
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
 import Image from "next/image";
-import GameCard from "../gameCard/GameCard";
+
 import styles from "./conversation.module.scss";
-import Triangle from "../../assets/triangleIcon.svg";
-import Cross from "../../assets/Xicon.svg";
+import ImgUrl from "../../assets/headphones-with-mic.png";
+
 import ButtonWhatsApp from "../buttons/ButtonWhatsApp";
 
 const Conversation = () => {
@@ -23,6 +23,12 @@ const Conversation = () => {
         </div>
       </div>
       <ButtonWhatsApp />
+      <Image
+        src={ImgUrl}
+        alt="headphones"
+        loading="lazy"
+        className={styles.imgConversation}
+      />
     </div>
   );
 };

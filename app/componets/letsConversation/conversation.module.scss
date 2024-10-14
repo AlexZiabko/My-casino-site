@@ -26,11 +26,50 @@
   gap: 30px;
 
   .conversationText {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
     gap: 17px;
-    max-width: 926px;
+    max-width: 960px;
+    z-index: 1;
+
+    .conversationTitle {
+      @include desk-body-style(32px, 800, 120%);
+    }
+
+    .conversationSubTitle {
+      @include desk-body-style(22px, 600, 120%);
+    }
+  }
+
+  .imgConversation {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 290px;
+    height: 270px;
+    z-index: -1;
+  }
+
+  @media (width < 1240px) {
+    max-width: 816px;
+
+    .imgConversation {
+      width: 190px;
+      height: 170px;
+    }
+  }
+
+  @media (width < $desktop-width) {
+    max-width: calc(80vw + 20px);
+    padding: 40px 20px 97px;
+
+    .imgConversation {
+      right: unset;
+      bottom: -10px;
+    }
 
     .conversationTitle {
       color: #fff;
@@ -42,7 +81,6 @@
     .conversationSubTitle {
       color: rgba(255, 255, 255, 0.65);
       text-align: center;
-      font-size: 32px;
       @include desk-body-style(32px, 600, 120%);
     }
   }
