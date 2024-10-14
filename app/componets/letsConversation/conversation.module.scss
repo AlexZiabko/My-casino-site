@@ -1,0 +1,34 @@
+/*
+ *   Copyright (c) 2024 2023 Celadon Development LLC
+ *   All rights reserved.
+ *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
+ */
+@import "../../styles/mixins.scss";
+
+.conversationWrapper {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  max-width: 1240px;
+  width: 100%;
+  padding: 80px 0px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: radial-gradient(
+    161.21% 160.39% at 5.71% -44.13%,
+    #363636 0%,
+    rgba(26, 26, 26, 0.27) 100%
+  );
+  margin-top: 80px;
+  gap: 30px;
+
+  .conversationText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+  }
+}

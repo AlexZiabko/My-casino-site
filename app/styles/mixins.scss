@@ -12,12 +12,16 @@
   line-height: 110%; /* 61.6px для font-size: 56px */
 }
 
-@mixin desk-body-style($font-size: 24px, $font-weight: 700) {
+@mixin desk-body-style(
+  $font-size: 24px,
+  $font-weight: 700,
+  $line-height: 130%
+) {
   font-family: "Roboto Flex", sans-serif;
   font-size: $font-size;
   font-style: normal;
   font-weight: $font-weight;
-  line-height: 130%; /* 31.2px */
+  line-height: $line-height;
 }
 
 $desktop-width: 902px;

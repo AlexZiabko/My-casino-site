@@ -45,7 +45,141 @@
       color: #fff;
       text-align: center;
       margin-top: 100px;
+      max-width: 50vw;
       @include heading-style(48px, 800);
+    }
+  }
+
+  .gameListBody {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90vw;
+    max-width: 1240px;
+    gap: 20px;
+
+    .category {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+
+      .game {
+        width: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+
+        h2 {
+          display: inline-block;
+          width: 100%;
+          text-align: start;
+          @include desk-body-style(24px, 700, 32px);
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.65);
+        }
+
+        .gameCardMore {
+          display: flex;
+          width: 400px;
+          height: 400px;
+          flex-shrink: 0;
+          border-radius: 50px;
+          border: 2px solid rgba(255, 255, 255, 0.25);
+          background: radial-gradient(
+            161.21% 160.39% at 5.71% -44.13%,
+            #363636 0%,
+            rgba(26, 26, 26, 0.27) 100%
+          );
+          justify-content: center;
+          align-items: center;
+          @include desk-body-style(40px, 1000, 88%);
+          color: rgba(255, 255, 255, 0.4);
+          text-align: center;
+          text-shadow: 0px 0px 16.642px rgba(0, 0, 0, 0.5);
+          text-transform: uppercase;
+        }
+      }
+    }
+
+    @media (width < 1240px) {
+      .category {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+
+.skeleton {
+  width: 400px;
+  height: 400px;
+  //   position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(60deg, #323234 25%, #1c1c1e 50%, #272729 75%);
+  background-size: 200% 100%;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (width < $desktop-width) {
+  .gameListWrapper {
+    max-width: 90vw;
+    gap: 40px;
+
+    .gameListHead {
+      .triangle {
+        width: 232px;
+        height: 233px;
+        left: -150px;
+        top: -80px;
+      }
+
+      .cross {
+        width: 232px;
+        height: 233px;
+        right: -150px;
+        top: -60px;
+      }
+
+      .gameListHeadText {
+        margin-top: 50px;
+        @include heading-style(32px, 800);
+      }
+    }
+
+    .gameListBody {
+      max-width: 90vw;
+      gap: 20px;
+
+      .category {
+        grid-template-columns: repeat(2, 1fr);
+
+        .game {
+          h2 {
+            @include desk-body-style(20px, 700, 32px);
+          }
+
+          .gameCardMore {
+            display: none;
+          }
+        }
+      }
     }
   }
 }

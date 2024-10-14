@@ -3,6 +3,7 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
+import { GameTypes } from "@/app/constants";
 import { defineField, defineType } from "sanity";
 
 export default defineType({
@@ -30,6 +31,15 @@ export default defineType({
       name: "type",
       title: "Type",
       type: "string",
+      options: {
+        list: [
+          { title: "Crash_games", value: GameTypes.Crash_games },
+          { title: "Sport_Games", value: GameTypes.Sport_Games },
+          { title: "Card_games", value: GameTypes.Card_games },
+          { title: "Table_games", value: GameTypes.Table_games },
+        ],
+        layout: "dropdown", // можно заменить на 'radio', если нужно радио-кнопки
+      },
     }),
   ],
 });

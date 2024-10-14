@@ -1,0 +1,47 @@
+/*
+ *   Copyright (c) 2024 2023 Celadon Development LLC
+ *   All rights reserved.
+ *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
+ */
+@import "../../styles/mixins.scss";
+
+.gameCard {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .mainIng {
+    width: 400px;
+    height: 400px;
+    flex-shrink: 0;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: radial-gradient(
+      161.21% 160.39% at 5.71% -44.13%,
+      #363636 0%,
+      rgba(26, 26, 26, 0.27) 100%
+    );
+  }
+
+  .btnWrapper {
+    position: absolute;
+  }
+}
+
+@media (width < $desktop-width) {
+  .gameCard {
+    width: 40vw;
+    height: 40vw;
+    border-radius: 19.5px;
+
+    .mainIng {
+      width: 40vw;
+      height: 40vw;
+      border-radius: 10%;
+      border: 1.058px solid rgba(255, 255, 255, 0.25);
+    }
+  }
+}

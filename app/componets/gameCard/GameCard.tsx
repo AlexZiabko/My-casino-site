@@ -3,7 +3,10 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
+import Image from "next/image";
 import { urlFor } from "../../../sanity/lib/client";
+import styles from "./gameCard.module.scss";
+import ButtonPlayDemo from "../buttons/ButtonPlayDemo";
 
 type GameCardProps = {
   name: string;
@@ -13,11 +16,25 @@ type GameCardProps = {
 
 const GameCard = ({ name, image, url }: GameCardProps) => {
   return (
-    <div className="game-card">
-      <img src={urlFor(image).url()} alt={name} loading="lazy" />
-      <h2>{name}</h2>
-      <a href={url}>Play Now</a>
-    </div>
+    <a className={styles.gameCard}>
+      {image ? (
+        <>
+          <Image
+            className={styles.mainIng}
+            src={urlFor(image).url()}
+            alt={name}
+            loading="lazy"
+            width={200}
+            height={200}
+          />
+          <div className={styles.btnWrapper}>
+            <ButtonPlayDemo />
+          </div>
+        </>
+      ) : (
+        ""
+      )}
+    </a>
   );
 };
 
