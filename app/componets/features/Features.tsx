@@ -16,6 +16,7 @@ type Feature = {
   title: string;
   text: string;
   image: SanityImageSource;
+  number: number;
 };
 
 const Features = () => {
@@ -57,19 +58,34 @@ const Features = () => {
       </div>
       <div className={styles.featuresBody}>
         {features.map((feature: Feature) => (
-          <div className={styles.feature}>
-            <div className={styles.title}>{feature.title}</div>
-            <div className={styles.text}>{feature.text}</div>
-            <Image
-              className={styles.mainImg}
-              src={urlFor(feature.image).url()}
-              alt={feature.title}
-              loading="lazy"
-              width={300}
-              height={200}
-            />
+          <div
+            className={`${styles.feature} ${features.length % 2 === 0 && feature.number % 4 === 0 ? styles.specFeatures : ""}`}
+            key={feature._id}
+          >
+            <div className={styles.title}>
+              {feature.title ? feature.title : ""}
+            </div>
+            <div className={styles.text}>
+              {feature.text ? feature.text : ""}
+            </div>
+            {feature.image && (
+              <Image
+                className={styles.mainImg}
+                src={urlFor(feature.image).url()}
+                alt={feature.title}
+                loading="lazy"
+                width={300}
+                height={200}
+              />
+            )}
           </div>
         ))}
+        {features.length === 0 && (
+          <>
+            <div className={styles.skeleton} key={"skeleton21"}></div>
+            <div className={styles.skeleton} key={"skeleton22"}></div>
+          </>
+        )}
       </div>
     </div>
   );

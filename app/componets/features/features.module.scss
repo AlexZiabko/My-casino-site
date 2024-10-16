@@ -14,6 +14,7 @@
   align-items: center;
   gap: 40px;
   margin-top: 50px;
+  margin-bottom: 100px;
 
   .featuresHead {
     display: flex;
@@ -120,12 +121,25 @@
         bottom: 85.825px;
       }
     }
+
+    .feature.specFeatures {
+      width: 100%;
+
+      .title {
+        width: 50%;
+      }
+
+      .text {
+        width: 50%;
+      }
+    }
   }
 }
 
 @media (width < $desktop-width) {
   .featuresWrapper {
     max-width: 90vw;
+    margin-bottom: 50px;
     gap: 40px;
 
     .featuresHead {
@@ -199,58 +213,58 @@
   }
 }
 
-// .skeleton {
-//   width: 400px;
-//   height: 400px;
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   background: linear-gradient(60deg, #323234 25%, #1c1c1e 50%, #272729 75%);
-//   background-size: 200% 100%;
-//   border-radius: 50px;
-//   border: 2px solid rgba(255, 255, 255, 0.25);
-//   animation: skeleton-loading 1.5s infinite;
-// }
+.skeleton {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(60deg, #323234 25%, #1c1c1e 50%, #272729 75%);
+  background-size: 200% 100%;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  animation: skeleton-loading 1.5s infinite;
+}
 
-// @keyframes skeleton-loading {
-//   0% {
-//     background-position: 200% 0;
-//   }
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
 
-//   100% {
-//     background-position: -200% 0;
-//   }
-// }
+  100% {
+    background-position: -200% 0;
+  }
+}
 
-// @media (width < $desktop-width) {
-//   .featuresWrapper {
-//     max-width: 90vw;
-//     gap: 40px;
+@media (width < $desktop-width) {
+  .featuresWrapper {
+    max-width: 90vw;
+    gap: 40px;
 
-//     .featuresHead {
-//       .triangle {
-//         width: 232px;
-//         height: 233px;
-//         left: -150px;
-//         top: -80px;
-//       }
+    .featuresHead {
+      .triangle {
+        width: 232px;
+        height: 233px;
+        left: -150px;
+        top: -80px;
+      }
 
-//       .cross {
-//         width: 232px;
-//         height: 233px;
-//         right: -150px;
-//         top: -0px;
-//       }
+      .cross {
+        width: 232px;
+        height: 233px;
+        right: -150px;
+        top: -0px;
+      }
 
-//       .featuresHeadText {
-//         margin-top: 50px;
-//         @include heading-style(32px, 800);
-//       }
-//     }
+      .featuresHeadText {
+        margin-top: 50px;
+        @include heading-style(32px, 800);
+      }
+    }
 
-//     .featuresBody {
-//       max-width: 90vw;
-//       gap: 20px;
-//     }
-//   }
-// }
+    .featuresBody {
+      max-width: 90vw;
+      gap: 20px;
+    }
+  }
+}

@@ -16,7 +16,7 @@ type GameCardProps = {
 
 const GameCard = ({ name, image, url }: GameCardProps) => {
   return (
-    <a className={styles.gameCard}>
+    <a className={styles.gameCard} href={url}>
       {image ? (
         <>
           <Image
