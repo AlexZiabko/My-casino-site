@@ -22,8 +22,8 @@ export default function ButtonNotification(props: Props) {
       }
     >
       <div className={styles.animationText}>
-        <div className={styles.bntText}>Yes, I'm 18 years or older</div>
-        <div className={styles.bntText2}>Yes, I'm 18 years or older</div>
+        <div className={styles.bntText}>Yes, I&apos;m 18 years or older</div>
+        <div className={styles.bntText2}>Yes, I&apos;m 18 years or older</div>
       </div>
     </button>
   );
