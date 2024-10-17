@@ -47,10 +47,10 @@ export default defineType({
       type: "string",
       options: {
         list: [
-          { title: "Crash_games", value: "crash_games" },
-          { title: "Sport_Games", value: "sport_games" },
-          { title: "Card_games", value: "card_games" },
-          { title: "Table_games", value: "table_games" },
+          { title: "Crash_games", value: "crash games" },
+          { title: "Sport_Games", value: "sport games" },
+          { title: "Card_games", value: "card games" },
+          { title: "Table_games", value: "table games" },
         ],
         layout: "dropdown",
       },

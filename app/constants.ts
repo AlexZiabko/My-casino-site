@@ -5,8 +5,8 @@
  */
 
 export const GameTypes = {
-  Crash_games: "crash_games",
-  Sport_Games: "sport_games",
-  Card_games: "card_games",
-  Table_games: "table_games",
+  Crash_games: "crash games",
+  Sport_Games: "sport games",
+  Card_games: "card games",
+  Table_games: "table games",
 };
