@@ -1,7 +1,17 @@
+image: ubuntu:20.04
+
 stages:
   - install
   - build
   - deploy
+
+before_script:
+  - apt-get update
+  - apt-get install -y curl
+  - curl -fsSL https://deb.nodesource.com/setup_16.x | bash -  
+  - apt-get install -y nodejs
+  - node -v  
+  - npm -v   
 
 install:
   stage: install
@@ -11,11 +21,16 @@ install:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
       - node_modules/
+    policy: pull-push
 
 build:
   stage: build
   script:
     - npm run build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
   artifacts:
     paths:
       - .next
@@ -25,4 +40,4 @@ build:
 deploy:
   stage: deploy
   script:
-    - echo "Deploy stage here"
+    - echo "Deploying application..."
