@@ -62,9 +62,9 @@ const Features = () => {
             className={`${styles.feature} ${features.length % 2 === 0 && feature.number % 4 === 0 ? styles.specFeatures : ""}`}
             key={feature._id}
           >
-            <div className={styles.title}>
+            <h2 className={styles.title}>
               {feature.title ? feature.title : ""}
-            </div>
+            </h2>
             <div className={styles.text}>
               {feature.text ? feature.text : ""}
             </div>

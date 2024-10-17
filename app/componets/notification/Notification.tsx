@@ -4,7 +4,7 @@
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ButtonNotification from "../buttons/ButtonNotification";
 import styles from "./notification.module.scss";
 
@@ -14,9 +14,20 @@ const Notification = () => {
   const openHandler = () => {
     setIsOpen(false);
   };
+  const [referrer, setReferrer] = useState("");
 
-  const closeHandler = () => {
-    window.close();
+  useEffect(() => {
+    setReferrer(document.referrer);
+  }, []);
+
+  console.log(referrer);
+
+  const handleGoBack = () => {
+    if (referrer) {
+      window.location.href = referrer;
+    } else {
+      window.location.href = "/";
+    }
   };
 
   return (
@@ -35,7 +46,7 @@ const Notification = () => {
         </div>
         <div className={styles.buttonBlock}>
           <ButtonNotification onClick={openHandler} />
-          <div className={styles.btnBack} onClick={closeHandler}>
+          <div className={styles.btnBack} onClick={handleGoBack}>
             No, take me back
           </div>
         </div>

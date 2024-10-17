@@ -24,7 +24,9 @@
     .footerTitle {
       color: #0e0c10;
       text-align: center;
-      @include desk-body-style(48px, 800, 120%);
+      h2 {
+        @include desk-body-style(48px, 800, 120%);
+      }
     }
 
     .divider {
@@ -69,7 +71,9 @@
 
       .footerTitle {
         width: 90%;
-        @include desk-body-style(32px, 800, 120%);
+        h2 {
+          @include desk-body-style(32px, 800, 110%);
+        }
       }
 
       .companyStamp {

@@ -258,6 +258,7 @@
 
       .featuresHeadText {
         margin-top: 50px;
+        max-width: 70vw;
         @include heading-style(32px, 800);
       }
     }

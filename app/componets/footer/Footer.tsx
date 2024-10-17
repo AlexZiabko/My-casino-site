@@ -44,9 +44,9 @@ const Footer = () => {
         <ButtonWhatsApp invert={true} />
         <div className={styles.divider}></div>
         {footerData?.sub_title ? (
-          <p className={styles.companyStamp}>
+          <div className={styles.companyStamp}>
             <PortableText value={footerData.sub_title} />
-          </p>
+          </div>
         ) : (
           <p className={styles.companyStamp}>
             © 2024 Your Company Name. All rights reserved.

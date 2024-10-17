@@ -36,7 +36,7 @@
     z-index: 1;
 
     .conversationTitle {
-      @include desk-body-style(32px, 800, 120%);
+      @include desk-body-style(48px, 800, 120%);
     }
 
     .conversationSubTitle {
@@ -70,18 +70,19 @@
       right: unset;
       bottom: -10px;
     }
+    .conversationText {
+      .conversationTitle {
+        color: #fff;
+        text-align: center;
+        font-style: normal;
+        @include desk-body-style(32px, 800, 110%);
+      }
 
-    .conversationTitle {
-      color: #fff;
-      text-align: center;
-      font-style: normal;
-      @include desk-body-style(48px, 800, 120%);
-    }
-
-    .conversationSubTitle {
-      color: rgba(255, 255, 255, 0.65);
-      text-align: center;
-      @include desk-body-style(32px, 600, 120%);
+      .conversationSubTitle {
+        color: rgba(255, 255, 255, 0.65);
+        text-align: center;
+        @include desk-body-style(22px, 600, 120%);
+      }
     }
   }
 }

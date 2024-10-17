@@ -14,9 +14,7 @@ const Conversation = () => {
   return (
     <div className={styles.conversationWrapper}>
       <div className={styles.conversationText}>
-        <div className={styles.conversationTitle}>
-          Let’s start a conversation
-        </div>
+        <h2 className={styles.conversationTitle}>Let’s start a conversation</h2>
         <div className={styles.conversationSubTitle}>
           Would you like to start conversation with Gameswiss in any field? Drop
           us a line!

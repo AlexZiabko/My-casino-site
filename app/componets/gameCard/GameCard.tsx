@@ -10,11 +10,14 @@ import ButtonPlayDemo from "../buttons/ButtonPlayDemo";
 
 type GameCardProps = {
   name: string;
-  image: SanityImageSource; // Замените 'any' на более точный тип изображения
+  image: SanityImageSource;
   url: string;
+  color: string;
 };
 
-const GameCard = ({ name, image, url }: GameCardProps) => {
+const GameCard = ({ name, image, url, color }: GameCardProps) => {
+  console.log(color);
+
   return (
     <a className={styles.gameCard} href={url}>
       {image ? (
@@ -27,9 +30,16 @@ const GameCard = ({ name, image, url }: GameCardProps) => {
             width={200}
             height={200}
           />
+          <div
+            className={styles.bgColor}
+            style={{
+              background: `linear-gradient(180deg, rgba(255, 45, 85, 0) 0%, var(${color}) 100%)`,
+            }}
+          ></div>
           <div className={styles.btnWrapper}>
             <ButtonPlayDemo />
           </div>
+          <div className={styles.gameName}>{name}</div>
         </>
       ) : (
         ""
