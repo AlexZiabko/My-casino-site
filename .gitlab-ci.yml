@@ -27,15 +27,6 @@ build:
   stage: build
   script:
     - npm run build
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - node_modules/
-  artifacts:
-    paths:
-      - .next
-    expire_in: 1 week
-    when: always
 
 deploy:
   stage: deploy
