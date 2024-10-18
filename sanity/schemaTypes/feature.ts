@@ -26,5 +26,10 @@ export default defineType({
       type: "image",
       options: { hotspot: true },
     }),
+    defineField({
+      name: "number",
+      title: "Number",
+      type: "number",
+    }),
   ],
 });
