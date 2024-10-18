@@ -5,17 +5,15 @@
  */
 @import "../../styles/mixins.scss";
 
-.buttonWhatsApp {
-  display: flex;
-  height: 80px;
-  min-width: 180px;
-  max-height: 116px;
-  padding: 24px 20px;
+.buttonPlayDemo {
+  display: inline-flex;
+  height: 64px;
+  padding: 10px 20px 10px 10px;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  border-radius: 50px;
-  border: 4px solid var(--icon-primary);
+  border-radius: 100px;
+  border: 3px solid var(--icon-primary);
   background: var(--btn-pink);
   overflow: hidden;
   transition: all 0.2s ease-in-out;
@@ -30,10 +28,12 @@
       height: 44px;
     }
 
-    img:nth-child(2) {
+    .btnIconInvert {
       display: none;
-      position: absolute;
-      z-index: 1;
+    }
+
+    .btnIconMobile {
+      display: none;
     }
   }
 
@@ -46,7 +46,9 @@
     .bntText {
       color: #fff;
       text-align: center;
-      @include desk-body-style(24px, 800);
+      @include desk-body-style(20px, 800);
+      line-height: normal;
+      letter-spacing: -0.9px;
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
     }
@@ -55,16 +57,18 @@
       position: absolute;
       color: var(--btn-pink);
       text-align: center;
-      @include desk-body-style(24px, 800);
+      @include desk-body-style(20px, 800);
+      line-height: normal;
+      letter-spacing: -0.9px;
       transform: translateY(30px);
       transition: transform 0.2s ease-in-out;
     }
   }
 }
 
-.buttonWhatsApp:hover,
-.buttonWhatsApp:focus {
-  border: 4px solid var(--btn-pink);
+.buttonPlayDemo:hover,
+.buttonPlayDemo:focus {
+  border: 3px solid var(--btn-pink);
   background: var(--icon-primary);
   transition: all 0.2s ease-in-out;
 
@@ -78,8 +82,16 @@
       height: 44px;
     }
 
-    img:nth-child(2) {
+    .btnIconInvert {
       display: block;
+    }
+
+    .btnIcon {
+      display: none;
+    }
+
+    .btnIconMobile {
+      display: none;
     }
   }
 
@@ -87,7 +99,9 @@
     .bntText {
       color: #fff;
       text-align: center;
-      @include desk-body-style(24px, 800);
+      @include desk-body-style(20px, 800);
+      line-height: normal;
+      letter-spacing: -0.9px;
       transform: translateY(-30px);
       transition: transform 0.2s ease-in-out;
     }
@@ -96,7 +110,9 @@
       position: absolute;
       color: var(--btn-pink);
       text-align: center;
-      @include desk-body-style(24px, 800);
+      @include desk-body-style(20px, 800);
+      line-height: normal;
+      letter-spacing: -0.9px;
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
     }
@@ -104,23 +120,55 @@
 }
 
 @media (width < $desktop-width) {
-  .buttonWhatsApp,
-  .buttonWhatsApp:hover {
+  .buttonPlayDemo {
     height: unset;
     padding: 0;
     gap: 10px;
     min-width: unset;
     max-width: 36px;
     max-height: 36px;
+    border: 0;
+
+    .imgWrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .btnIconInvert {
+        display: none;
+      }
+
+      .btnIcon {
+        display: none;
+      }
+
+      .btnIconMobile {
+        display: block;
+      }
+    }
 
     .animationText {
       display: none;
-      .bntText {
-        @include desk-body-style(20px, 800);
+    }
+  }
+
+  .buttonPlayDemo:hover {
+    .imgWrapper {
+      .btnIconInvert {
+        display: block;
       }
 
-      .bntText2 {
-        @include desk-body-style(20px, 800);
+      .btnIcon {
+        display: none;
+      }
+
+      .btnIconMobile {
+        display: none;
       }
     }
   }
