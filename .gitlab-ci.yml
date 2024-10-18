@@ -25,7 +25,6 @@ deploy:
   only:
     - main
   script:
-  script:
     - echo "Deploying to Vercel with project ID: $NEXT_PUBLIC_SANITY_PROJECT_ID"
     - npm install --global vercel
     - export VERCEL_FORCE_NO_BUILD_CACHE=1
