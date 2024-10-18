@@ -12,7 +12,13 @@ before_script:
   - node -v  
   - npm -v   
 
-
+build:
+  stage: build
+  only:
+    - develop
+  script:
+    - npm install
+    - npm run build
 
 
 

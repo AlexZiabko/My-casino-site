@@ -9,18 +9,23 @@ import ButtonNotification from "../buttons/ButtonNotification";
 import styles from "./notification.module.scss";
 
 const Notification = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   const openHandler = () => {
+    localStorage.setItem("permission", String(true));
     setIsOpen(false);
   };
   const [referrer, setReferrer] = useState("");
 
   useEffect(() => {
+    const permit = localStorage.getItem("permission");
+    if (permit === "true") {
+      setIsOpen(false);
+    } else {
+      setIsOpen(true);
+    }
     setReferrer(document.referrer);
   }, []);
-
-  console.log(referrer);
 
   const handleGoBack = () => {
     if (referrer) {

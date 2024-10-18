@@ -14,13 +14,13 @@
   align-items: center;
   overflow: hidden;
   border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
 
   .mainIng {
     width: 400px;
     height: 400px;
     flex-shrink: 0;
     border-radius: 50px;
-    border: 2px solid rgba(255, 255, 255, 0.25);
     background: radial-gradient(
       161.21% 160.39% at 5.71% -44.13%,
       #363636 0%,
@@ -66,6 +66,7 @@
     width: 40vw;
     height: 40vw;
     border-radius: 19.5px;
+    border: 1.058px solid rgba(255, 255, 255, 0.25);
 
     .mainIng {
       width: 40vw;
