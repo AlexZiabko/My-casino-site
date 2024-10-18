@@ -15,7 +15,7 @@ import { GameTypes } from "@/app/constants";
 type Game = {
   _id: number;
   name: string;
-  image: SanityImageSource; // Замените 'any' на более точный тип изображения
+  image: SanityImageSource;
   url: string;
   type: string;
   color: string;
