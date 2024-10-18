@@ -1,7 +1,6 @@
 image: ubuntu:20.04
 
 stages:
-  - install
   - build
   - deploy
 
@@ -13,20 +12,13 @@ before_script:
   - node -v  
   - npm -v   
 
-install:
-  stage: install
-  script:
-    - npm install
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - node_modules/
-    policy: pull-push
 
 build:
   stage: build
   script:
+    - npm install
     - npm run build
+
 
 deploy:
   stage: deploy
