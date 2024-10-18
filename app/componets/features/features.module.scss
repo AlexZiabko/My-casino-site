@@ -14,6 +14,7 @@
   align-items: center;
   gap: 40px;
   margin-top: 50px;
+  margin-bottom: 100px;
 
   .featuresHead {
     display: flex;
@@ -31,14 +32,14 @@
       width: 515px;
       height: 517.5px;
       left: -400px;
-      top: -200px;
+      top: -115px;
     }
 
     .cross {
       width: 409px;
       height: 408.5px;
       right: -400px;
-      top: -80px;
+      top: -40px;
     }
 
     .featuresHeadText {
@@ -52,19 +53,169 @@
 
   .featuresBody {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     width: 90vw;
     max-width: 1240px;
     gap: 20px;
+
+    .feature {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      width: calc(50% - 10px);
+      height: auto;
+      padding: 37px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      align-self: stretch;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: radial-gradient(
+        161.21% 160.39% at 5.71% -44.13%,
+        #363636 0%,
+        rgba(26, 26, 26, 0.27) 100%
+      );
+
+      .title {
+        color: #fff;
+        @include desk-body-style(48px, 800, 120%);
+        width: 80%;
+      }
+
+      .text {
+        color: rgba(255, 255, 255, 0.65);
+        @include desk-body-style(24px, 700, 130%);
+        width: 60%;
+        max-width: 320px;
+      }
+
+      .mainImg {
+        position: absolute;
+        width: auto;
+        height: 225px;
+        right: -60px;
+        bottom: 0;
+      }
+    }
+
+    .feature:first-child {
+      width: 100%;
+
+      .title {
+        width: 50%;
+      }
+
+      .text {
+        width: 50%;
+      }
+
+      .mainImg {
+        width: 340.375px;
+        height: 147.612px;
+        position: absolute;
+        right: 49.625px;
+        bottom: 85.825px;
+      }
+    }
+
+    .feature.specFeatures {
+      width: 100%;
+
+      .title {
+        width: 50%;
+      }
+
+      .text {
+        width: 50%;
+      }
+    }
+  }
+}
+
+@media (width < $desktop-width) {
+  .featuresWrapper {
+    max-width: 90vw;
+    margin-bottom: 50px;
+    gap: 40px;
+
+    .featuresHead {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+
+      .triangle,
+      .cross {
+        position: absolute;
+        position: absolute;
+      }
+
+      .triangle {
+        width: 232px;
+        height: 233px;
+        left: -150px;
+        top: -40px;
+      }
+
+      .cross {
+        width: 232px;
+        height: 233px;
+        right: -150px;
+        top: -20px;
+      }
+
+      .featuresHeadText {
+        margin-top: 50px;
+        @include heading-style(32px, 800);
+      }
+    }
+
+    .featuresBody {
+      max-width: 90vw;
+      gap: 20px;
+
+      .feature,
+      .feature:first-child {
+        width: 100%;
+        padding-bottom: 0;
+        align-items: center;
+
+        .title {
+          @include desk-body-style(32px, 800, 120%);
+          text-align: center;
+          width: 100%;
+        }
+
+        .text {
+          @include desk-body-style(22px, 700, 130%);
+          width: 100%;
+          text-align: center;
+          max-width: unset;
+        }
+
+        .mainImg {
+          position: relative;
+          height: auto;
+          width: 240px;
+          right: unset;
+          bottom: unset;
+        }
+      }
+
+      .feature:first-child {
+        padding-bottom: 20px;
+      }
+    }
   }
 }
 
 .skeleton {
-  width: 400px;
-  height: 400px;
-  //   position: absolute;
+  width: 100%;
+  height: 300px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -102,11 +253,12 @@
         width: 232px;
         height: 233px;
         right: -150px;
-        top: -60px;
+        top: -0px;
       }
 
       .featuresHeadText {
         margin-top: 50px;
+        max-width: 70vw;
         @include heading-style(32px, 800);
       }
     }

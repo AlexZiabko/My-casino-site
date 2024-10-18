@@ -12,6 +12,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
+  border-radius: 50px;
 
   .mainIng {
     width: 400px;
@@ -24,6 +26,34 @@
       #363636 0%,
       rgba(26, 26, 26, 0.27) 100%
     );
+  }
+
+  .bgColor {
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 45, 85, 0) 0%,
+      var(--color-red) 100%
+    );
+  }
+
+  .gameName {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: auto;
+    bottom: 22px;
+    height: 119px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0px 0px 16.642px rgba(0, 0, 0, 0.5);
+    text-transform: uppercase;
+    @include desk-body-style(68px, 1000, 88%);
   }
 
   .btnWrapper {
@@ -42,6 +72,12 @@
       height: 40vw;
       border-radius: 10%;
       border: 1.058px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .gameName {
+      @include desk-body-style(26px, 1000, 88%);
+      bottom: 2%;
+      height: 46px;
     }
   }
 }

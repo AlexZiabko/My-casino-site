@@ -142,6 +142,12 @@
     max-width: 90vw;
     gap: 40px;
 
+    .skeleton {
+      width: 40vw;
+      height: 40vw;
+      border-radius: 19.5px;
+    }
+
     .gameListHead {
       .triangle {
         width: 232px;

@@ -15,9 +15,10 @@ import { GameTypes } from "@/app/constants";
 type Game = {
   _id: number;
   name: string;
-  image: SanityImageSource; // Замените 'any' на более точный тип изображения
+  image: SanityImageSource;
   url: string;
   type: string;
+  color: string;
 };
 
 const GameList = () => {
@@ -62,7 +63,7 @@ const GameList = () => {
   return (
     <div className={styles.gameListWrapper}>
       <div className={styles.gameListHead}>
-        <div className={styles.gameListHeadText}>Our casino games </div>
+        <h2 className={styles.gameListHeadText}>Our casino games </h2>
         <Image
           className={styles.triangle}
           src={Triangle}
