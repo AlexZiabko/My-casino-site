@@ -19,7 +19,7 @@ const GameCard = ({ name, image, url, color }: GameCardProps) => {
   console.log(color);
 
   return (
-    <a className={styles.gameCard} href={url}>
+    <a className={styles.gameCard}>
       {image ? (
         <>
           <Image

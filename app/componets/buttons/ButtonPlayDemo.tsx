@@ -7,14 +7,31 @@ import React from "react";
 import styles from "./buttonPlayDemo.module.scss";
 import BtnIcon from "../../assets/button_icon.svg";
 import BtnIconInvert from "../../assets/button_icon_invert.svg";
+import BtnIconPlayMobile from "../../assets/playMobile.svg";
 import Image from "next/image";
 
 export default function ButtonPlayDemo() {
   return (
-    <button className={styles.buttonWhatsApp}>
+    <button className={styles.buttonPlayDemo}>
       <div className={styles.imgWrapper}>
-        <Image src={BtnIcon} alt="logo" loading="lazy" />
-        <Image src={BtnIconInvert} alt="logo_invert" loading="lazy" />
+        <Image
+          className={styles.btnIconMobile}
+          src={BtnIconPlayMobile}
+          alt="logo"
+          loading="lazy"
+        />
+        <Image
+          className={styles.btnIcon}
+          src={BtnIcon}
+          alt="logo"
+          loading="lazy"
+        />
+        <Image
+          className={styles.btnIconInvert}
+          src={BtnIconInvert}
+          alt="logo_invert"
+          loading="lazy"
+        />
       </div>
 
       <div className={styles.animationText}>
