@@ -5,7 +5,7 @@
  */
 import React, { useEffect, useState } from "react";
 import styles from "./buttonWhatsApp.module.scss";
-import WhatsAppIcon from "../../assets/button_wht_icon.svg";
+import { urlFor } from "@/sanity/lib/image";
 import Image from "next/image";
 import client from "@/sanity/lib/client";
 
@@ -15,11 +15,17 @@ type Props = {
 
 export default function ButtonWhatsApp(props: Props) {
   const [whatsappNumber, setWhatsappNumber] = useState<string | null>(null);
+  const [whatsappText, setWhatsappText] = useState<string | null>(null);
+  const [whatsappLogo, setWhatsappLogo] = useState<string | null>(null);
 
   useEffect(() => {
     client
-      .fetch(`*[_type == "settings"][0].whatsappNumber`)
-      .then((number) => setWhatsappNumber(number))
+      .fetch(`*[_type == "settings"][0]`)
+      .then((whatsappSettings) => {
+        setWhatsappNumber(whatsappSettings.whatsappNumber);
+        setWhatsappText(whatsappSettings.whatsappText);
+        setWhatsappLogo(whatsappSettings.whatsappLogo);
+      })
       .catch(console.error);
   }, []);
 
@@ -42,13 +48,27 @@ export default function ButtonWhatsApp(props: Props) {
       }
     >
       <div className={styles.imgWrapper}>
-        <Image src={WhatsAppIcon} alt="logo" loading="lazy" />
+        {whatsappLogo ? (
+          <Image
+            src={urlFor(whatsappLogo).url()}
+            alt="logo"
+            loading="lazy"
+            width={42}
+            height={42}
+          />
+        ) : (
+          ""
+        )}
       </div>
 
       <div className={styles.animationText}>
-        <div className={styles.bntText}>WhatsApp Business</div>
-        <div className={styles.bntText2}>WhatsApp Business</div>
+        <div className={styles.bntText}>{whatsappText ? whatsappText : ""}</div>
+        <div className={styles.bntText2}>
+          {" "}
+          {whatsappText ? whatsappText : ""}
+        </div>
       </div>
+      {!whatsappText && <div className={styles.skeleton}></div>}
     </button>
   );
 }

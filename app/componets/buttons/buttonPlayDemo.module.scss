@@ -17,6 +17,7 @@
   background: var(--btn-pink);
   overflow: hidden;
   transition: all 0.2s ease-in-out;
+  cursor: pointer;
 
   .imgWrapper {
     display: flex;
@@ -67,6 +68,7 @@
 }
 
 .buttonPlayDemo:hover,
+.buttonPlayDemo.isHovered,
 .buttonPlayDemo:focus {
   border: 3px solid var(--btn-pink);
   background: var(--icon-primary);
@@ -125,8 +127,8 @@
     padding: 0;
     gap: 10px;
     min-width: unset;
-    max-width: 36px;
-    max-height: 36px;
+    max-width: 10vw;
+    max-height: 10vw;
     border: 0;
 
     .imgWrapper {
@@ -135,8 +137,8 @@
       align-items: center;
 
       img {
-        width: 34px;
-        height: 34px;
+        width: 10vw;
+        height: 10vw;
       }
 
       .btnIconInvert {
@@ -157,8 +159,13 @@
     }
   }
 
-  .buttonPlayDemo:hover {
+  .buttonPlayDemo:hover,
+  .buttonPlayDemo.isHovered {
     .imgWrapper {
+      img {
+        width: 10vw;
+        height: 10vw;
+      }
       .btnIconInvert {
         display: block;
       }

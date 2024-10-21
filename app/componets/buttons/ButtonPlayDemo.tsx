@@ -10,9 +10,19 @@ import BtnIconInvert from "../../assets/button_icon_invert.svg";
 import BtnIconPlayMobile from "../../assets/playMobile.svg";
 import Image from "next/image";
 
-export default function ButtonPlayDemo() {
+type PlayBnt = {
+  isHovered?: boolean;
+};
+
+export default function ButtonPlayDemo({ isHovered }: PlayBnt) {
   return (
-    <button className={styles.buttonPlayDemo}>
+    <button
+      className={
+        isHovered
+          ? styles.buttonPlayDemo + " " + styles.isHovered
+          : styles.buttonPlayDemo
+      }
+    >
       <div className={styles.imgWrapper}>
         <Image
           className={styles.btnIconMobile}

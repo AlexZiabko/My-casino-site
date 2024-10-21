@@ -63,13 +63,50 @@
 
       .btnBack {
         display: flex;
-        max-height: 116px;
+        position: relative;
+        overflow: hidden;
+        height: 40px;
         padding: 24px 40px;
+        margin: 20px 0;
         justify-content: center;
         align-items: center;
         color: rgba(255, 255, 255, 0.65);
         text-align: center;
+        cursor: pointer;
         @include desk-body-style(24px, 800, 32px);
+
+        .bntText {
+          color: rgba(255, 255, 255, 0.65);
+          text-align: center;
+          @include desk-body-style(20px, 800);
+          line-height: normal;
+          letter-spacing: -0.9px;
+          transform: translateY(0);
+          transition: transform 0.2s ease-in-out;
+        }
+
+        .bntText2 {
+          position: absolute;
+          color: var(--icon-primary);
+          text-align: center;
+          @include desk-body-style(20px, 800);
+          line-height: normal;
+          letter-spacing: -0.9px;
+          transform: translateY(40px);
+          transition: transform 0.2s ease-in-out;
+        }
+      }
+
+      .btnBack:hover {
+        .bntText {
+          transform: translateY(-40px);
+          transition: transform 0.2s ease-in-out;
+        }
+
+        .bntText2 {
+          transform: translateY(0);
+          transition: transform 0.2s ease-in-out;
+        }
       }
     }
   }
