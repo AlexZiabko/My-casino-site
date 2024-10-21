@@ -33,8 +33,6 @@ const Features = () => {
     fetchGames();
   }, []);
 
-  console.log(features);
-
   return (
     <div className={styles.featuresWrapper}>
       <div className={styles.featuresHead}>

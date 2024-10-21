@@ -7,6 +7,7 @@
 
 .buttonWhatsApp {
   display: flex;
+  position: relative;
   height: 80px;
   min-width: 180px;
   max-height: 116px;
@@ -19,6 +20,7 @@
   background: var(--btn-pink);
   overflow: hidden;
   transition: all 0.2s ease-in-out;
+  cursor: pointer;
 
   .imgWrapper {
     display: flex;
@@ -172,5 +174,34 @@
         @include desk-body-style(20px, 800);
       }
     }
+  }
+}
+
+.skeleton {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    60deg,
+    var(--icon-primary) 25%,
+    var(--btn-pink) 50%,
+    var(--icon-primary) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
   }
 }

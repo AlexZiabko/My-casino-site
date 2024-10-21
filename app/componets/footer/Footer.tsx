@@ -24,7 +24,6 @@ const Footer = () => {
   useEffect(() => {
     const fetchGames = async () => {
       const footerData = await client.fetch(`*[_type == "footer"]`);
-      console.log(footerData);
       setFooterData(footerData[0]);
     };
 

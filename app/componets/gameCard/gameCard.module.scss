@@ -15,6 +15,8 @@
   overflow: hidden;
   border-radius: 50px;
   border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
 
   .mainIng {
     width: 400px;
@@ -26,6 +28,7 @@
       #363636 0%,
       rgba(26, 26, 26, 0.27) 100%
     );
+    transition: all 0.2s ease-in-out;
   }
 
   .bgColor {
@@ -61,11 +64,18 @@
   }
 }
 
+.gameCard:hover {
+  .mainIng {
+    width: 410px;
+    height: 410px;
+  }
+}
+
 @media (width < $desktop-width) {
   .gameCard {
     width: 40vw;
     height: 40vw;
-    border-radius: 19.5px;
+    border-radius: 10%;
     border: 1.058px solid rgba(255, 255, 255, 0.25);
 
     .mainIng {
@@ -79,6 +89,13 @@
       @include desk-body-style(26px, 1000, 88%);
       bottom: 2%;
       height: 46px;
+    }
+  }
+
+  .gameCard:hover {
+    .mainIng {
+      width: calc(40vw + 10px);
+      height: calc(40vw + 10px);
     }
   }
 }
