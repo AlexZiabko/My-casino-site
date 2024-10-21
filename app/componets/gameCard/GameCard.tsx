@@ -7,6 +7,7 @@ import Image from "next/image";
 import { urlFor } from "../../../sanity/lib/client";
 import styles from "./gameCard.module.scss";
 import ButtonPlayDemo from "../buttons/ButtonPlayDemo";
+import { useState } from "react";
 
 type GameCardProps = {
   name: string;
@@ -16,10 +17,19 @@ type GameCardProps = {
 };
 
 const GameCard = ({ name, image, url, color }: GameCardProps) => {
-  console.log(color);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const openWindowHandler = () => {
+    window.open(url);
+  };
 
   return (
-    <a className={styles.gameCard} href={url}>
+    <div
+      className={styles.gameCard}
+      onClick={openWindowHandler}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       {image ? (
         <>
           <Image
@@ -37,14 +47,14 @@ const GameCard = ({ name, image, url, color }: GameCardProps) => {
             }}
           ></div>
           <div className={styles.btnWrapper}>
-            <ButtonPlayDemo />
+            <ButtonPlayDemo isHovered={isHovered} />
           </div>
           <div className={styles.gameName}>{name}</div>
         </>
       ) : (
         ""
       )}
-    </a>
+    </div>
   );
 };
 

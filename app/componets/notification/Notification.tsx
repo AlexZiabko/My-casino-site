@@ -52,7 +52,8 @@ const Notification = () => {
         <div className={styles.buttonBlock}>
           <ButtonNotification onClick={openHandler} />
           <div className={styles.btnBack} onClick={handleGoBack}>
-            No, take me back
+            <div className={styles.bntText}>No, take me back</div>
+            <div className={styles.bntText2}>No, take me back</div>
           </div>
         </div>
       </div>
