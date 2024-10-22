@@ -3,59 +3,59 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import "../../styles/mixins";
 
 .gameCard {
-  position: relative;
-  width: 400px;
-  height: 400px;
-  display: flex;
-  justify-content: center;
   align-items: center;
-  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 25%);
   border-radius: 50px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  transition: all 0.2s ease-in-out;
   cursor: pointer;
+  display: flex;
+  height: 400px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  width: 400px;
 
   .mainIng {
-    width: 400px;
-    height: 400px;
-    flex-shrink: 0;
-    border-radius: 50px;
     background: radial-gradient(
       161.21% 160.39% at 5.71% -44.13%,
       #363636 0%,
-      rgba(26, 26, 26, 0.27) 100%
+      rgb(26 26 26 / 27%) 100%
     );
+    border-radius: 50px;
+    flex-shrink: 0;
+    height: 400px;
     transition: all 0.2s ease-in-out;
+    width: 400px;
   }
 
   .bgColor {
-    position: absolute;
-    width: 100%;
-    height: 60%;
-    bottom: 0;
     background: linear-gradient(
       180deg,
-      rgba(255, 45, 85, 0) 0%,
+      rgb(255 45 85 / 0%) 0%,
       var(--color-red) 100%
     );
+    bottom: 0;
+    height: 60%;
+    position: absolute;
+    width: 100%;
   }
 
   .gameName {
-    position: absolute;
-    display: flex;
-    justify-content: center;
     align-items: center;
-    width: 90%;
-    height: auto;
     bottom: 22px;
-    height: 119px;
     color: #fff;
+    display: flex;
+    height: auto;
+    height: 119px;
+    justify-content: center;
+    position: absolute;
     text-align: center;
-    text-shadow: 0px 0px 16.642px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 16.642px rgb(0 0 0 / 50%);
     text-transform: uppercase;
+    width: 90%;
     @include desk-body-style(68px, 1000, 88%);
   }
 
@@ -66,27 +66,28 @@
 
 .gameCard:hover {
   .mainIng {
-    width: 410px;
     height: 410px;
+    width: 410px;
   }
 }
 
 @media (width < $desktop-width) {
   .gameCard {
-    width: 40vw;
-    height: 40vw;
+    border: 1.058px solid rgb(255 255 255 / 25%);
     border-radius: 10%;
-    border: 1.058px solid rgba(255, 255, 255, 0.25);
+    height: 40vw;
+    width: 40vw;
 
     .mainIng {
-      width: 40vw;
-      height: 40vw;
+      border: 1.058px solid rgb(255 255 255 / 25%);
       border-radius: 10%;
-      border: 1.058px solid rgba(255, 255, 255, 0.25);
+      height: 40vw;
+      width: 40vw;
     }
 
     .gameName {
       @include desk-body-style(26px, 1000, 88%);
+
       bottom: 2%;
       height: 46px;
     }
@@ -94,8 +95,8 @@
 
   .gameCard:hover {
     .mainIng {
-      width: calc(40vw + 10px);
       height: calc(40vw + 10px);
+      width: calc(40vw + 10px);
     }
   }
 }

@@ -3,104 +3,101 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import '../../styles/mixins';
 
 .gameListWrapper {
+  align-items: center;
   display: flex;
+  flex-direction: column;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 50px;
   max-width: 1240px;
   width: 100%;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
-  margin-top: 50px;
 
   .gameListHead {
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
     position: relative;
 
     .triangle,
     .cross {
       position: absolute;
-      position: absolute;
     }
 
     .triangle {
-      width: 515px;
       height: 517.5px;
       left: -400px;
       top: -200px;
+      width: 515px;
     }
 
     .cross {
-      width: 409px;
       height: 408.5px;
       right: -400px;
       top: -80px;
+      width: 409px;
     }
 
     .gameListHeadText {
       color: #fff;
-      text-align: center;
       margin-top: 100px;
       max-width: 50vw;
+      text-align: center;
       @include heading-style(48px, 800);
     }
   }
 
   .gameListBody {
+    align-items: center;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 90vw;
-    max-width: 1240px;
     gap: 20px;
+    justify-content: center;
+    max-width: 1240px;
+    width: 90vw;
 
     .category {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
 
       .game {
-        width: auto;
-        height: auto;
+        align-items: center;
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
-        align-items: center;
         gap: 20px;
+        height: auto;
+        justify-content: flex-end;
+        width: auto;
 
         h2 {
+          color: rgb(255 255 255 / 65%);
           display: inline-block;
-          width: 100%;
           text-align: start;
-          @include desk-body-style(24px, 700, 32px);
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.65);
+          width: 100%;
+          @include desk-body-style(24px, 700, 32px);
         }
 
         .gameCardMore {
-          display: flex;
-          width: 400px;
-          height: 400px;
-          flex-shrink: 0;
-          border-radius: 50px;
-          border: 2px solid rgba(255, 255, 255, 0.25);
-          background: radial-gradient(
-            161.21% 160.39% at 5.71% -44.13%,
-            #363636 0%,
-            rgba(26, 26, 26, 0.27) 100%
-          );
-          justify-content: center;
           align-items: center;
-          @include desk-body-style(40px, 1000, 88%);
-          color: rgba(255, 255, 255, 0.4);
+          background: radial-gradient(161.21% 160.39% at 5.71% -44.13%,
+          #363636 0%,
+          rgb(26 26 26 / 27%) 100%);
+          border: 2px solid rgb(255 255 255 / 25%);
+          border-radius: 50px;
+          color: rgb(255 255 255 / 40%);
+          display: flex;
+          flex-shrink: 0;
+          height: 400px;
+          justify-content: center;
           text-align: center;
-          text-shadow: 0px 0px 16.642px rgba(0, 0, 0, 0.5);
+          text-shadow: 0 0 16.642px rgb(0 0 0 / 50%);
           text-transform: uppercase;
+          width: 400px;
+          @include desk-body-style(40px, 1000, 88%);
         }
       }
     }
@@ -114,17 +111,18 @@
 }
 
 .skeleton {
-  width: 400px;
-  height: 400px;
-  //   position: absolute;
-  display: flex;
-  justify-content: center;
   align-items: center;
+  animation: skeleton-loading 1.5s infinite;
   background: linear-gradient(60deg, #323234 25%, #1c1c1e 50%, #272729 75%);
   background-size: 200% 100%;
+  border: 2px solid rgb(255 255 255 / 25%);
   border-radius: 50px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  animation: skeleton-loading 1.5s infinite;
+
+  //   position: absolute;
+  display: flex;
+  height: 400px;
+  justify-content: center;
+  width: 400px;
 }
 
 @keyframes skeleton-loading {
@@ -139,28 +137,28 @@
 
 @media (width < $desktop-width) {
   .gameListWrapper {
-    max-width: 90vw;
     gap: 40px;
+    max-width: 90vw;
 
     .skeleton {
-      width: 40vw;
-      height: 40vw;
       border-radius: 19.5px;
+      height: 40vw;
+      width: 40vw;
     }
 
     .gameListHead {
       .triangle {
-        width: 232px;
         height: 233px;
         left: -150px;
         top: -80px;
+        width: 232px;
       }
 
       .cross {
-        width: 232px;
         height: 233px;
         right: -150px;
         top: -60px;
+        width: 232px;
       }
 
       .gameListHeadText {
@@ -170,8 +168,8 @@
     }
 
     .gameListBody {
-      max-width: 90vw;
       gap: 20px;
+      max-width: 90vw;
 
       .category {
         grid-template-columns: repeat(2, 1fr);

@@ -5,7 +5,7 @@
  */
 
 @mixin heading-style($font-size: 56px, $font-weight: 900) {
-  font-family: "Roboto Flex", sans-serif;
+  font-family: 'Roboto Flex', sans-serif;
   font-size: $font-size;
   font-style: normal;
   font-weight: $font-weight;
@@ -17,7 +17,7 @@
   $font-weight: 700,
   $line-height: 130%
 ) {
-  font-family: "Roboto Flex", sans-serif;
+  font-family: 'Roboto Flex', sans-serif;
   font-size: $font-size;
   font-style: normal;
   font-weight: $font-weight;

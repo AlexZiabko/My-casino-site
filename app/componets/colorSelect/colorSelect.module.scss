@@ -9,27 +9,27 @@
 }
 
 .selectedOption {
-  padding: 10px;
   background-color: #fff;
   border: 1px solid #ccc;
   cursor: pointer;
+  padding: 10px;
 }
 
 .optionsList {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
   background-color: white;
   border: 1px solid #ccc;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 100%;
   z-index: 10;
 }
 
 .option {
-  padding: 10px;
   cursor: pointer;
+  padding: 10px;
 }
 
 .option:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgb(0 0 0 / 10%);
 }

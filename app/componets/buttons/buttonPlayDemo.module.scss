@@ -3,30 +3,31 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import "../../styles/mixins";
 
 .buttonPlayDemo {
-  display: inline-flex;
-  height: 64px;
-  padding: 10px 20px 10px 10px;
-  justify-content: center;
   align-items: center;
-  gap: 10px;
-  border-radius: 100px;
-  border: 3px solid var(--icon-primary);
   background: var(--btn-pink);
+  border: 3px solid var(--icon-primary);
+  border-radius: 100px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 10px;
+  height: 64px;
+  justify-content: center;
   overflow: hidden;
+  padding: 10px 20px 10px 10px;
   transition: all 0.2s ease-in-out;
   cursor: pointer;
 
   .imgWrapper {
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
 
     img {
-      width: 44px;
       height: 44px;
+      width: 44px;
     }
 
     .btnIconInvert {
@@ -39,30 +40,30 @@
   }
 
   .animationText {
-    position: relative;
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
+    position: relative;
 
     .bntText {
       color: #fff;
-      text-align: center;
-      @include desk-body-style(20px, 800);
-      line-height: normal;
       letter-spacing: -0.9px;
+      line-height: normal;
+      text-align: center;
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(20px, 800);
     }
 
     .bntText2 {
-      position: absolute;
       color: var(--btn-pink);
-      text-align: center;
-      @include desk-body-style(20px, 800);
-      line-height: normal;
       letter-spacing: -0.9px;
+      line-height: normal;
+      position: absolute;
+      text-align: center;
       transform: translateY(30px);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(20px, 800);
     }
   }
 }
@@ -70,18 +71,18 @@
 .buttonPlayDemo:hover,
 .buttonPlayDemo.isHovered,
 .buttonPlayDemo:focus {
-  border: 3px solid var(--btn-pink);
   background: var(--icon-primary);
+  border: 3px solid var(--btn-pink);
   transition: all 0.2s ease-in-out;
 
   .imgWrapper {
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
 
     img {
-      width: 44px;
       height: 44px;
+      width: 44px;
     }
 
     .btnIconInvert {
@@ -100,45 +101,45 @@
   .animationText {
     .bntText {
       color: #fff;
-      text-align: center;
-      @include desk-body-style(20px, 800);
-      line-height: normal;
       letter-spacing: -0.9px;
+      line-height: normal;
+      text-align: center;
       transform: translateY(-30px);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(20px, 800);
     }
 
     .bntText2 {
-      position: absolute;
       color: var(--btn-pink);
-      text-align: center;
-      @include desk-body-style(20px, 800);
-      line-height: normal;
       letter-spacing: -0.9px;
+      line-height: normal;
+      position: absolute;
+      text-align: center;
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(20px, 800);
     }
   }
 }
 
 @media (width < $desktop-width) {
   .buttonPlayDemo {
-    height: unset;
-    padding: 0;
-    gap: 10px;
-    min-width: unset;
-    max-width: 10vw;
-    max-height: 10vw;
     border: 0;
+    gap: 10px;
+    height: unset;
+    max-height: 10vw;
+    max-width: 10vw;
+    min-width: unset;
+    padding: 0;
 
     .imgWrapper {
+      align-items: center;
       display: flex;
       justify-content: center;
-      align-items: center;
 
       img {
-        width: 10vw;
         height: 10vw;
+        width: 10vw;
       }
 
       .btnIconInvert {
@@ -163,9 +164,10 @@
   .buttonPlayDemo.isHovered {
     .imgWrapper {
       img {
-        width: 10vw;
         height: 10vw;
+        width: 10vw;
       }
+
       .btnIconInvert {
         display: block;
       }
