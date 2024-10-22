@@ -3,7 +3,7 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import '../../styles/mixins';
+@import "../../styles/mixins";
 
 .buttonWhatsApp {
   align-items: center;
@@ -21,6 +21,7 @@
   padding: 24px 20px;
   position: relative;
   transition: all 0.2s ease-in-out;
+  cursor: pointer;
 
   .imgWrapper {
     align-items: center;
@@ -179,10 +180,12 @@
 .skeleton {
   align-items: center;
   animation: skeleton-loading 1.5s infinite;
-  background: linear-gradient(60deg,
-  var(--icon-primary) 25%,
-  var(--btn-pink) 50%,
-  var(--icon-primary) 75%);
+  background: linear-gradient(
+    60deg,
+    var(--icon-primary) 25%,
+    var(--btn-pink) 50%,
+    var(--icon-primary) 75%
+  );
   background-size: 200% 100%;
   border: 2px solid rgb(255 255 255 / 25%);
   border-radius: 50px;

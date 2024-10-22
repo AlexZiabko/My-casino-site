@@ -3,7 +3,7 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import '../../styles/mixins';
+@import "../../styles/mixins";
 
 .notificationWrapper {
   align-items: center;
@@ -20,9 +20,11 @@
 
   .notification {
     align-items: center;
-    background: radial-gradient(161.21% 160.39% at 5.71% -44.13%,
-    #363636 0%,
-    rgb(26 26 26 / 27%) 100%),
+    background: radial-gradient(
+        161.21% 160.39% at 5.71% -44.13%,
+        #363636 0%,
+        rgb(26 26 26 / 27%) 100%
+      ),
       #0e0c10;
     border: 1px solid rgb(255 255 255 / 25%);
     border-radius: 50px;
@@ -71,6 +73,7 @@
         padding: 24px 40px;
         position: relative;
         text-align: center;
+        cursor: pointer;
         @include desk-body-style(24px, 800, 32px);
 
         .bntText {
