@@ -3,36 +3,34 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import '../../styles/mixins';
 
 .conversationWrapper {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  max-width: 1240px;
-  width: 100%;
-  padding: 80px 20px;
-  justify-content: center;
   align-items: center;
-  flex-direction: column;
+  background: radial-gradient(161.21% 160.39% at 5.71% -44.13%,
+  #363636 0%,
+  rgb(26 26 26 / 27%) 100%);
+  border: 2px solid rgb(255 255 255 / 25%);
   border-radius: 50px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  background: radial-gradient(
-    161.21% 160.39% at 5.71% -44.13%,
-    #363636 0%,
-    rgba(26, 26, 26, 0.27) 100%
-  );
-  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
   gap: 30px;
+  justify-content: center;
+  margin-top: 80px;
+  max-width: 1240px;
+  overflow: hidden;
+  padding: 80px 20px;
+  position: relative;
+  width: 100%;
 
   .conversationText {
-    position: relative;
+    align-items: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
     gap: 17px;
     max-width: 960px;
+    position: relative;
+    text-align: center;
     z-index: 1;
 
     .conversationTitle {
@@ -42,18 +40,18 @@
     }
 
     .conversationSubTitle {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgb(255 255 255 / 65%);
       text-align: center;
       @include desk-body-style(22px, 600, 120%);
     }
   }
 
   .imgConversation {
-    position: absolute;
     bottom: 0;
+    height: 270px;
+    position: absolute;
     right: 0;
     width: 290px;
-    height: 270px;
     z-index: -1;
   }
 
@@ -61,8 +59,8 @@
     max-width: 816px;
 
     .imgConversation {
-      width: 190px;
       height: 170px;
+      width: 190px;
     }
   }
 
@@ -71,19 +69,20 @@
     padding: 40px 20px 97px;
 
     .imgConversation {
-      right: unset;
       bottom: -10px;
+      right: unset;
     }
+
     .conversationText {
       .conversationTitle {
         color: #fff;
-        text-align: center;
         font-style: normal;
+        text-align: center;
         @include desk-body-style(32px, 800, 110%);
       }
 
       .conversationSubTitle {
-        color: rgba(255, 255, 255, 0.65);
+        color: rgb(255 255 255 / 65%);
         text-align: center;
         @include desk-body-style(22px, 600, 120%);
       }

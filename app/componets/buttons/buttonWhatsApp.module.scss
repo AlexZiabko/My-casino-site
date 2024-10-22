@@ -3,33 +3,33 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import '../../styles/mixins';
 
 .buttonWhatsApp {
-  display: flex;
-  position: relative;
-  height: 80px;
-  min-width: 180px;
-  max-height: 116px;
-  padding: 24px 20px;
-  justify-content: center;
   align-items: center;
-  gap: 10px;
-  border-radius: 50px;
-  border: 4px solid var(--icon-primary);
   background: var(--btn-pink);
-  overflow: hidden;
-  transition: all 0.2s ease-in-out;
+  border: 4px solid var(--icon-primary);
+  border-radius: 50px;
   cursor: pointer;
+  display: flex;
+  gap: 10px;
+  height: 80px;
+  justify-content: center;
+  max-height: 116px;
+  min-width: 180px;
+  overflow: hidden;
+  padding: 24px 20px;
+  position: relative;
+  transition: all 0.2s ease-in-out;
 
   .imgWrapper {
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
 
     img {
-      width: 44px;
       height: 44px;
+      width: 44px;
     }
 
     img:nth-child(2) {
@@ -40,43 +40,43 @@
   }
 
   .animationText {
-    position: relative;
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
+    position: relative;
 
     .bntText {
       color: #fff;
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
 
     .bntText2 {
-      position: absolute;
       color: var(--btn-pink);
+      position: absolute;
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(30px);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
   }
 }
 
 .buttonWhatsApp:hover {
-  border: 4px solid var(--btn-pink);
   background: var(--icon-primary);
+  border: 4px solid var(--btn-pink);
   transition: all 0.2s ease-in-out;
 
   .imgWrapper {
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
 
     img {
-      width: 44px;
       height: 44px;
+      width: 44px;
     }
 
     img:nth-child(2) {
@@ -88,72 +88,71 @@
     .bntText {
       color: #fff;
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(-30px);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
 
     .bntText2 {
-      position: absolute;
       color: var(--btn-pink);
+      position: absolute;
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
   }
 }
 
 .buttonWhatsApp.invert {
-  border: 4px solid var(--btn-pink);
   background: var(--icon-primary);
+  border: 4px solid var(--btn-pink);
 
   .animationText {
-    position: relative;
+    align-items: center;
     display: flex;
     justify-content: center;
-    align-items: center;
+    position: relative;
 
     .bntText {
       color: var(--btn-pink);
-
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
 
     .bntText2 {
-      position: absolute;
       color: #fff;
+      position: absolute;
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(30px);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
   }
 }
 
 .buttonWhatsApp.invert:hover {
-  border: 4px solid var(--icon-primary);
   background: var(--btn-pink);
+  border: 4px solid var(--icon-primary);
 
   .animationText {
     .bntText {
       color: var(--btn-pink);
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(-30px);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
 
     .bntText2 {
-      position: absolute;
       color: #fff;
+      position: absolute;
       text-align: center;
-      @include desk-body-style(24px, 800);
       transform: translateY(0);
       transition: transform 0.2s ease-in-out;
+      @include desk-body-style(24px, 800);
     }
   }
 }
@@ -161,9 +160,9 @@
 @media (width < $desktop-width) {
   .buttonWhatsApp,
   .buttonWhatsApp:hover {
-    height: 64px;
-    padding: 10px 13px 10px 13px;
     gap: 6px;
+    height: 64px;
+    padding: 10px 13px;
 
     .animationText {
       .bntText {
@@ -178,22 +177,20 @@
 }
 
 .skeleton {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  display: flex;
-  justify-content: center;
   align-items: center;
-  background: linear-gradient(
-    60deg,
-    var(--icon-primary) 25%,
-    var(--btn-pink) 50%,
-    var(--icon-primary) 75%
-  );
-  background-size: 200% 100%;
-  border-radius: 50px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
   animation: skeleton-loading 1.5s infinite;
+  background: linear-gradient(60deg,
+  var(--icon-primary) 25%,
+  var(--btn-pink) 50%,
+  var(--icon-primary) 75%);
+  background-size: 200% 100%;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-radius: 50px;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  position: absolute;
+  width: 100%;
 }
 
 @keyframes skeleton-loading {

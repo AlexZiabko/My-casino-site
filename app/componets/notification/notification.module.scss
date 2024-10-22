@@ -3,45 +3,43 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import '../../styles/mixins';
 
 .notificationWrapper {
-  position: fixed;
-  z-index: 999;
-  display: flex;
-  justify-content: center;
   align-items: center;
-  width: 100%;
+  background: rgb(14 14 14 / 60%);
+  display: flex;
   height: 100%;
-  max-height: 100vh;
-  background: rgba(14, 14, 14, 0.6);
-  top: 0;
+  justify-content: center;
   left: 0;
+  max-height: 100vh;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
 
   .notification {
-    display: flex;
-    width: 500px;
-    max-width: 90vw;
-    padding: 30px 50px 10px 50px;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 30px;
-    border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: radial-gradient(
-        161.21% 160.39% at 5.71% -44.13%,
-        #363636 0%,
-        rgba(26, 26, 26, 0.27) 100%
-      ),
+    background: radial-gradient(161.21% 160.39% at 5.71% -44.13%,
+    #363636 0%,
+    rgb(26 26 26 / 27%) 100%),
       #0e0c10;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: center;
+    max-width: 90vw;
+    padding: 30px 50px 10px;
+    width: 500px;
 
     .textBlock {
+      align-items: center;
+      align-self: stretch;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 17px;
-      align-self: stretch;
 
       .title {
         color: #fff;
@@ -50,50 +48,50 @@
       }
 
       .subTitle {
-        color: rgba(255, 255, 255, 0.66);
+        color: rgb(255 255 255 / 66%);
         text-align: center;
         @include desk-body-style(24px, 400, 133.33%);
       }
     }
 
     .buttonBlock {
+      align-items: center;
       display: flex;
       flex-direction: column;
-      align-items: center;
 
       .btnBack {
-        display: flex;
-        position: relative;
-        overflow: hidden;
-        height: 40px;
-        padding: 24px 40px;
-        margin: 20px 0;
-        justify-content: center;
         align-items: center;
-        color: rgba(255, 255, 255, 0.65);
-        text-align: center;
+        color: rgb(255 255 255 / 65%);
         cursor: pointer;
+        display: flex;
+        height: 40px;
+        justify-content: center;
+        margin: 20px 0;
+        overflow: hidden;
+        padding: 24px 40px;
+        position: relative;
+        text-align: center;
         @include desk-body-style(24px, 800, 32px);
 
         .bntText {
-          color: rgba(255, 255, 255, 0.65);
-          text-align: center;
-          @include desk-body-style(20px, 800);
-          line-height: normal;
+          color: rgb(255 255 255 / 65%);
           letter-spacing: -0.9px;
+          line-height: normal;
+          text-align: center;
           transform: translateY(0);
           transition: transform 0.2s ease-in-out;
+          @include desk-body-style(20px, 800);
         }
 
         .bntText2 {
-          position: absolute;
           color: var(--icon-primary);
-          text-align: center;
-          @include desk-body-style(20px, 800);
-          line-height: normal;
           letter-spacing: -0.9px;
+          line-height: normal;
+          position: absolute;
+          text-align: center;
           transform: translateY(40px);
           transition: transform 0.2s ease-in-out;
+          @include desk-body-style(20px, 800);
         }
       }
 
@@ -115,14 +113,14 @@
 @media (width < $desktop-width) {
   .notificationWrapper {
     .notification {
-      padding: 30px 20px 10px 20px;
+      padding: 30px 20px 10px;
 
       .textBlock {
+        align-items: center;
+        align-self: stretch;
         display: flex;
         flex-direction: column;
-        align-items: center;
         gap: 17px;
-        align-self: stretch;
 
         .title {
           @include desk-body-style(28px, 600, 120%);
