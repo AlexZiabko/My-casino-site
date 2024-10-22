@@ -3,46 +3,45 @@
  *   All rights reserved.
  *   Author Aliaksandr Ziabko <aliaksandr.ziabko@celadonsoft.com>
  */
-@import "../../styles/mixins.scss";
+@import '../../styles/mixins';
 
 .headerWrapper {
   display: flex;
   justify-content: center;
 
   .header {
+    align-items: center;
+    background:
+      linear-gradient(0deg, rgb(0 0 0 / 40%) 0%, rgb(0 0 0 / 40%) 100%),
+      url('../../assets/headBack.png') lightgray 50% / cover no-repeat;
+    border-radius: 0 0 30px 30px;
     display: flex;
     flex-direction: column;
+    height: 659px;
     justify-content: space-between;
-    align-items: center;
     padding: 57px 0 78px;
     width: 100%;
-    height: 659px;
-    border-radius: 0px 0px 30px 30px;
-    background:
-      linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.4) 100%),
-      url("../../assets/headBack.png") lightgray 50% / cover no-repeat;
 
     .logo {
-      width: 240px;
       height: 48px;
+      width: 240px;
     }
 
     .mainHeaderBlock {
-      display: flex;
+      align-items: center;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      max-width: 955px;
-      margin: 0 9px;
       gap: 35px;
+      justify-content: center;
+      margin: 0 9px;
+      max-width: 955px;
 
       .textHeader {
+        align-items: center;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
         gap: 20px;
+        justify-content: center;
 
         h1 {
           color: #fff;
@@ -52,8 +51,8 @@
         }
 
         p {
+          color: rgb(255 255 255 / 75%);
           max-width: 665px;
-          color: rgba(255, 255, 255, 0.75);
           text-align: center;
           @include desk-body-style(24px, 700);
         }
@@ -64,8 +63,8 @@
       padding: 36px 0 78px;
 
       .logo {
-        width: 167px;
         height: 33px;
+        width: 167px;
       }
 
       .mainHeaderBlock {
