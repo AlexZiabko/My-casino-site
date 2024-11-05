@@ -7,20 +7,60 @@ import Image from "next/image";
 import { urlFor } from "../../../sanity/lib/client";
 import styles from "./gameCard.module.scss";
 import ButtonPlayDemo from "../buttons/ButtonPlayDemo";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type GameCardProps = {
   name: string;
   image: SanityImageSource;
-  url: string;
+  game_id: number;
   color: string;
+  userId: string;
 };
 
-const GameCard = ({ name, image, url, color }: GameCardProps) => {
+const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [url, setUrl] = useState("");
+
+  const user_id = Number(userId);
+
+  const runGame = async (data: Record<string, unknown>) => {
+    try {
+      const response = await fetch(
+        "https://website-dummy.andarrr.co.uk/api/game/run",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Ошибка HTTP: ${response.status}`);
+      }
+
+      const result = await response.json();
+
+      setUrl(result.game_url);
+    } catch (error) {
+      console.error("Error POST-request:", error);
+      throw error;
+    }
+  };
+
+  useEffect(() => {
+    if (game_id && user_id) {
+      runGame({
+        game_id: game_id,
+        user_id: user_id,
+        service_id: 1,
+      });
+    }
+  }, [game_id, user_id]);
 
   const openWindowHandler = () => {
-    window.open(url);
+    if (url) window.open(url);
   };
 
   return (
@@ -46,9 +86,11 @@ const GameCard = ({ name, image, url, color }: GameCardProps) => {
               background: `linear-gradient(180deg, rgba(255, 45, 85, 0) 0%, var(${color}) 100%)`,
             }}
           ></div>
-          <div className={styles.btnWrapper}>
-            <ButtonPlayDemo isHovered={isHovered} />
-          </div>
+          {url && (
+            <div className={styles.btnWrapper}>
+              <ButtonPlayDemo isHovered={isHovered} />
+            </div>
+          )}
           <div className={styles.gameName}>{name}</div>
         </>
       ) : (

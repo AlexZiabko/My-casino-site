@@ -16,13 +16,14 @@ type Game = {
   _id: number;
   name: string;
   image: SanityImageSource;
-  url: string;
+  game_id: number;
   type: string;
   color: string;
 };
 
 const GameList = () => {
   const [games, setGames] = useState<Game[]>([]);
+  const [userId, setUserId] = useState("");
 
   function groupBy<T, K extends keyof T>(
     array: T[],
@@ -51,6 +52,39 @@ const GameList = () => {
 
   const groupedGames = groupBy(games, "type");
 
+  const getUserId = async () => {
+    const userIdLocal = localStorage.getItem("user_id");
+
+    if (userIdLocal) {
+      setUserId(userIdLocal);
+    } else {
+      try {
+        const response = await fetch(
+          "https://website-dummy.andarrr.co.uk/api/demo-user",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({}),
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Ошибка HTTP: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        setUserId(result.user_id);
+        localStorage.setItem("user_id", result.user_id);
+      } catch (error) {
+        console.error("Error POST-request:", error);
+        throw error;
+      }
+    }
+  };
+
   useEffect(() => {
     const fetchGames = async () => {
       const gamesData = await client.fetch(`*[_type == "game"]`);
@@ -58,6 +92,7 @@ const GameList = () => {
     };
 
     fetchGames();
+    getUserId();
   }, []);
 
   return (
@@ -83,7 +118,7 @@ const GameList = () => {
             (game: Game, index: number) => (
               <div className={styles.game} key={game.name}>
                 {index === 0 && <h2>{game.type}</h2>}
-                <GameCard key={game.name} {...game} />{" "}
+                <GameCard key={game.name} {...game} userId={userId} />{" "}
               </div>
             )
           )}
@@ -91,7 +126,7 @@ const GameList = () => {
             (game: Game, index: number) => (
               <div className={styles.game} key={game.name}>
                 {index === 0 && <h2>{game.type}</h2>}
-                <GameCard key={game.name} {...game} />{" "}
+                <GameCard key={game.name} {...game} userId={userId} />{" "}
               </div>
             )
           )}
@@ -121,7 +156,7 @@ const GameList = () => {
             (game: Game, index: number) => (
               <div className={styles.game} key={game.name}>
                 {index === 0 && <h2>{game.type}</h2>}
-                <GameCard key={game.name} {...game} />{" "}
+                <GameCard key={game.name} {...game} userId={userId} />{" "}
               </div>
             )
           )}
@@ -146,11 +181,11 @@ const GameList = () => {
             (game: Game, index: number) => (
               <div className={styles.game} key={game.name}>
                 {index === 0 && <h2>{game.type}</h2>}
-                <GameCard key={game.name} {...game} />{" "}
+                <GameCard key={game.name} {...game} userId={userId} />{" "}
               </div>
             )
           )}
-          {games.length === 0 && (
+          {games.length === 0 && userId && (
             <>
               <div className={styles.game} key="sKeleton4">
                 <div className={styles.skeleton}></div>

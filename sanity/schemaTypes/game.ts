@@ -37,9 +37,9 @@ export default defineType({
       options: { hotspot: true },
     }),
     defineField({
-      name: "url",
-      title: "URL",
-      type: "url",
+      name: "game_id",
+      title: "Game Id",
+      type: "number",
     }),
     defineField({
       name: "type",
