@@ -7,7 +7,7 @@ import Image from "next/image";
 import { urlFor } from "../../../sanity/lib/client";
 import styles from "./gameCard.module.scss";
 import ButtonPlayDemo from "../buttons/ButtonPlayDemo";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Loader from "../loader/Loader";
 
 type GameCardProps = {
@@ -20,7 +20,6 @@ type GameCardProps = {
 
 const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
-  const [url, setUrl] = useState("");
   const [isLoad, setIsLoad] = useState(false);
 
   const user_id = Number(userId);
@@ -44,30 +43,42 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
 
       const result = await response.json();
 
-      setUrl(result.game_url);
+      return result.game_url;
     } catch (error) {
       console.error("Error POST-request:", error);
-      throw error;
+      return false;
     }
   };
 
   const openWindowHandler = async () => {
     if (game_id && user_id) {
       setIsLoad(true);
-      await runGame({
+
+      const newWindow = window.open("", "_blank");
+
+      if (!newWindow) {
+        console.error(
+          "Невозможно открыть новое окно. Проверьте настройки браузера."
+        );
+        setIsLoad(false);
+        return;
+      }
+
+      const innerUrl = await runGame({
         game_id: game_id,
         user_id: user_id,
         service_id: 1,
       });
-    }
-  };
 
-  useEffect(() => {
-    if (url) {
-      window.open(url);
+      if (innerUrl) {
+        newWindow.location.href = innerUrl;
+      } else {
+        newWindow.close();
+      }
+
       setIsLoad(false);
     }
-  }, [url]);
+  };
 
   return (
     <div
