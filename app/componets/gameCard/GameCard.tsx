@@ -8,6 +8,7 @@ import { urlFor } from "../../../sanity/lib/client";
 import styles from "./gameCard.module.scss";
 import ButtonPlayDemo from "../buttons/ButtonPlayDemo";
 import { useEffect, useState } from "react";
+import Loader from "../loader/Loader";
 
 type GameCardProps = {
   name: string;
@@ -20,6 +21,7 @@ type GameCardProps = {
 const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [url, setUrl] = useState("");
+  const [isLoad, setIsLoad] = useState(false);
 
   const user_id = Number(userId);
 
@@ -49,19 +51,23 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
     }
   };
 
-  useEffect(() => {
+  const openWindowHandler = async () => {
     if (game_id && user_id) {
-      runGame({
+      setIsLoad(true);
+      await runGame({
         game_id: game_id,
         user_id: user_id,
         service_id: 1,
       });
     }
-  }, [game_id, user_id]);
-
-  const openWindowHandler = () => {
-    if (url) window.open(url);
   };
+
+  useEffect(() => {
+    if (url) {
+      window.open(url);
+      setIsLoad(false);
+    }
+  }, [url]);
 
   return (
     <div
@@ -86,10 +92,12 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
               background: `linear-gradient(180deg, rgba(255, 45, 85, 0) 0%, var(${color}) 100%)`,
             }}
           ></div>
-          {url && (
+          {!isLoad ? (
             <div className={styles.btnWrapper}>
               <ButtonPlayDemo isHovered={isHovered} />
             </div>
+          ) : (
+            <Loader />
           )}
           <div className={styles.gameName}>{name}</div>
         </>
