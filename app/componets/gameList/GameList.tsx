@@ -60,7 +60,7 @@ const GameList = () => {
     } else {
       try {
         const response = await fetch(
-          "https://website-dummy.andarrr.co.uk/api/demo-user",
+          "https://website-dummy-prod.andarrr.co.uk/api/demo-user",
           {
             method: "POST",
             headers: {
