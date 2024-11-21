@@ -48,6 +48,16 @@
     }
   }
 
+  .nexusImg {
+    display: flex;
+    padding: 6px 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    height: auto;
+  }
+
   .cubeImg {
     bottom: 0;
     flex-shrink: 0;
