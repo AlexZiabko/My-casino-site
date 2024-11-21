@@ -27,7 +27,7 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
   const runGame = async (data: Record<string, unknown>) => {
     try {
       const response = await fetch(
-        "https://website-dummy.andarrr.co.uk/api/game/run",
+        "https://website-dummy-prod.andarrr.co.uk/api/game/run",
         {
           method: "POST",
           headers: {
