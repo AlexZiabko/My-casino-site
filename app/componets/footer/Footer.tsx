@@ -7,7 +7,7 @@ import { PortableText } from "@portabletext/react";
 import ButtonWhatsApp from "../buttons/ButtonWhatsApp";
 import styles from "./footer.module.scss";
 
-import Cube from "../../assets/cube_cross.webp";
+import Cube from "../../assets/cube_cross.png";
 import Image from "next/image";
 import { TypedObject } from "sanity";
 import { useEffect, useState } from "react";
