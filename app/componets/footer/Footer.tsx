@@ -8,6 +8,7 @@ import ButtonWhatsApp from "../buttons/ButtonWhatsApp";
 import styles from "./footer.module.scss";
 
 import Cube from "../../assets/cube_cross.png";
+import NexusLogo from "../../assets/nexusLogo.png";
 import Image from "next/image";
 import { TypedObject } from "sanity";
 import { useEffect, useState } from "react";
@@ -51,6 +52,14 @@ const Footer = () => {
             © 2024 Your Company Name. All rights reserved.
           </p>
         )}
+        <div className={styles.companyStamp}>
+          <Image
+            className={styles.nexusImg}
+            src={NexusLogo}
+            alt="cube"
+            loading="lazy"
+          />
+        </div>
       </div>
       <Image className={styles.cubeImg} src={Cube} alt="cube" loading="lazy" />
     </footer>
