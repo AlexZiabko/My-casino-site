@@ -144,11 +144,14 @@ const GameList = () => {
           {(groupedGames[GameTypes.Crash_games]?.length +
             groupedGames[GameTypes.Sport_Games]?.length) %
             3 !==
-            0 && (
-            <div className={styles.game} key="more1">
-              <div className={styles.gameCardMore}>More coming soon...</div>
-            </div>
-          )}
+            0 &&
+            groupedGames[GameTypes.Crash_games]?.length +
+              groupedGames[GameTypes.Sport_Games]?.length >
+              0 && (
+              <div className={styles.game} key="more1">
+                <div className={styles.gameCardMore}>More coming soon...</div>
+              </div>
+            )}
         </div>
 
         <div className={styles.category}>
