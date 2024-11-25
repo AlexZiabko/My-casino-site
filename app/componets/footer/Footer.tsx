@@ -8,7 +8,7 @@ import ButtonWhatsApp from "../buttons/ButtonWhatsApp";
 import styles from "./footer.module.scss";
 
 import Cube from "../../assets/cube_cross.png";
-import NexusLogo from "../../assets/nexusLogo.png";
+import NexusLogo from "../../assets/nexusSvg.svg";
 import Image from "next/image";
 import { TypedObject } from "sanity";
 import { useEffect, useState } from "react";
