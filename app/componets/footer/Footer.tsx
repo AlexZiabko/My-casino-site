@@ -52,11 +52,11 @@ const Footer = () => {
             © 2024 Your Company Name. All rights reserved.
           </p>
         )}
-        <div className={styles.companyStamp}>
+        <div className={styles.companyStampNex}>
           <Image
             className={styles.nexusImg}
             src={NexusLogo}
-            alt="cube"
+            alt="nexus"
             loading="lazy"
           />
         </div>
