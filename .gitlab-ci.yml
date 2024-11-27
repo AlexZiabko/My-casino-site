@@ -1,22 +1,23 @@
-image: ubuntu:20.04
+image: docker:20
+
+services:
+  - docker:dind
+
+before_script:
+  # Free up space on the runner
+  - docker system prune -af --volumes || true
+  - df -h
+  - du -sh /var/lib/docker/* || true
 
 stages:
   - build
   - deploy
 
-before_script:
-  - apt-get update
-  - apt-get install -y curl
-  - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -  
-  - apt-get install -y nodejs
-  - node -v  
-  - npm -v   
-
 build:
   stage: build
-  only:
-    - develop
   script:
+    - echo "Running build process"
+    - docker system prune -af --volumes || true
     - npm install
     - npm run build
 
