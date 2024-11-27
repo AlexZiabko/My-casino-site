@@ -17,6 +17,8 @@ build:
   only:
     - develop
   script:
+    - mkdir -p /tmp/npm_cache
+    - npm config set cache /tmp/npm_cache
     - npm install
     - npm run build
 
