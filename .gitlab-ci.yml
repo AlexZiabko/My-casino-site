@@ -1,29 +1,56 @@
-image: ubuntu:20.04
+image: node:20-slim
 
 stages:
   - build
   - deploy
 
+# Cache node_modules and .next folders to improve performance
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+    - .next/
 
+# Global before_script
+before_script:
+  - apt-get update && apt-get clean
+  - mkdir -p /tmp/npm_cache
+  - npm config set cache /tmp/npm_cache
+  - node -v
+  - npm -v
 
+# Build stage
 build:
   stage: build
   only:
     - develop
   script:
-    - npm install
+    # Install dependencies
+    - npm ci
+    # Build Next.js application
     - npm run build
+    # List built files for debugging
+    - ls -la .next
+  artifacts:
+    # Keep the built files for the deploy stage
+    paths:
+      - .next
+      - node_modules/
+    expire_in: 1 day
 
-
-
+# Deploy stage
 deploy:
   stage: deploy
   only:
     - main
   script:
+    # Install Vercel CLI
     - npm install --global vercel
+    # Display Sanity project ID for debugging
     - echo $NEXT_PUBLIC_SANITY_PROJECT_ID
+    # Prevent Vercel's build cache
     - export VERCEL_FORCE_NO_BUILD_CACHE=1
+    # Pull Vercel configuration
     - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+    # Deploy to production
     - vercel --prod --token=$VERCEL_TOKEN
-  
