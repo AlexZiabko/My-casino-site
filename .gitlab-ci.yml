@@ -11,8 +11,6 @@ before_script:
   - apt-get install -y nodejs
   - node -v  
   - npm -v   
-  - rm -rf /var/lib/apt/lists/* /tmp/*
-  - apt-get clean
 
 build:
   stage: build
