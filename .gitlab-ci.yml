@@ -1,33 +1,25 @@
-image: node:20-alpine
-
-variables:
-  DOCKER_PULL_POLICY: if-not-present
+image: ubuntu:20.04
 
 stages:
   - build
   - deploy
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - .next/
-    - package-lock.json
-  policy: pull-push
-
 before_script:
-  - docker system prune -af --volumes || true  # Clean unused Docker resources
-  - df -h  # Check available disk space
+  - apt-get update
+  - apt-get install -y curl
+  - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -  
+  - apt-get install -y nodejs
+  - node -v  
+  - npm -v   
 
 build:
   stage: build
   only:
     - develop
   script:
-    - npm ci
+    - npm install
     - npm run build
-  artifacts:
-    paths:
-      - .next/
+
 
 
 deploy:
