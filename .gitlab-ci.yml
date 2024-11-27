@@ -1,15 +1,9 @@
-image: ubuntu:20.04
+image: node:20.10
 
 stages:
   - build
   - deploy
 
-before_script:
-  - apt-get install -y curl
-  - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -  
-  - apt-get install -y nodejs
-  - node -v  
-  - npm -v   
 
 build:
   stage: build
