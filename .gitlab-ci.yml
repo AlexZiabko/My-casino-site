@@ -1,5 +1,8 @@
 image: node:20-alpine
 
+variables:
+  DOCKER_PULL_POLICY: if-not-present
+
 stages:
   - build
   - deploy
@@ -9,10 +12,11 @@ cache:
   paths:
     - .next/
     - package-lock.json
+  policy: pull-push
 
 before_script:
-  - df -h
-  - rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+  - docker system prune -af --volumes || true  # Clean unused Docker resources
+  - df -h  # Check available disk space
 
 build:
   stage: build
