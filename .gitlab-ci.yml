@@ -1,9 +1,13 @@
-image: node:20.10
+image: node:20-alpine
 
 stages:
   - build
   - deploy
 
+before_script:
+  # Clean up Docker resources to free disk space
+  - docker system prune -af --volumes || true
+  - df -h  # Check disk space
 
 build:
   stage: build
