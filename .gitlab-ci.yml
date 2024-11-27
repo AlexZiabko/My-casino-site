@@ -1,31 +1,28 @@
-image: node:20-slim
+image: ubuntu:20.04
 
 stages:
   - build
   - deploy
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-    - /tmp/npm_cache/
-
 before_script:
   - apt-get update
+  - apt-get install -y curl
+  - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -  
+  - apt-get install -y nodejs
+  - node -v  
+  - npm -v   
+  - rm -rf /var/lib/apt/lists/* /tmp/*
   - apt-get clean
-  - node -v
-  - npm -v
-  - mkdir -p /tmp/npm_cache
-  - npm config set cache /tmp/npm_cache
-  - df -h
 
 build:
   stage: build
   only:
     - develop
   script:
-    - npm ci
+    - npm install
     - npm run build
+
+
 
 deploy:
   stage: deploy
@@ -33,6 +30,8 @@ deploy:
     - main
   script:
     - npm install --global vercel
+    - echo $NEXT_PUBLIC_SANITY_PROJECT_ID
     - export VERCEL_FORCE_NO_BUILD_CACHE=1
     - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
     - vercel --prod --token=$VERCEL_TOKEN
+  
