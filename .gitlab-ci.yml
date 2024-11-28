@@ -1,16 +1,13 @@
-image: ubuntu:20.04
+image: node:20-alpine
 
 stages:
   - build
   - deploy
 
 before_script:
-  - apt-get update
-  - apt-get install -y curl
-  - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -  
-  - apt-get install -y nodejs
-  - node -v  
-  - npm -v   
+  # Clean up Docker resources to free disk space
+  - docker system prune -af --volumes || true
+  - df -h  # Check disk space
 
 build:
   stage: build

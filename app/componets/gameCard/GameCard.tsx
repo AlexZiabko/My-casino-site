@@ -50,30 +50,45 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
     }
   };
 
+  const isOperaOnIOS = () => {
+    const userAgent = navigator.userAgent.toLowerCase();
+    return /opera/i.test(userAgent) || /opr/i.test(userAgent);
+  };
+
   const openWindowHandler = async () => {
-    if (game_id && user_id) {
+    if (game_id && user_id && !isLoad) {
       setIsLoad(true);
 
-      const newWindow = window.open("", "_blank");
+      if (isOperaOnIOS()) {
+        const innerUrl = await runGame({
+          game_id: game_id,
+          user_id: user_id,
+          service_id: 1,
+        });
 
-      if (!newWindow) {
-        console.error(
-          "Невозможно открыть новое окно. Проверьте настройки браузера."
-        );
-        setIsLoad(false);
-        return;
-      }
-
-      const innerUrl = await runGame({
-        game_id: game_id,
-        user_id: user_id,
-        service_id: 1,
-      });
-
-      if (innerUrl) {
-        newWindow.location.href = innerUrl;
+        window.location.href = innerUrl;
       } else {
-        newWindow.close();
+        const newWindow = window.open("", "_blank");
+
+        if (!newWindow) {
+          console.error(
+            "Невозможно открыть новое окно. Проверьте настройки браузера."
+          );
+          setIsLoad(false);
+          return;
+        }
+
+        const innerUrl = await runGame({
+          game_id: game_id,
+          user_id: user_id,
+          service_id: 1,
+        });
+
+        if (innerUrl) {
+          newWindow.location.href = innerUrl;
+        } else {
+          newWindow.close();
+        }
       }
 
       setIsLoad(false);
