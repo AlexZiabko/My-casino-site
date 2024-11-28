@@ -19,7 +19,7 @@ export default function Caching() {
       });
 
       // Makes sure the page reloads. Changes are only visible after you refresh.
-      window.location.href = window.location.href.replace(/#.*$/, "");
+      // window.location.href = window.location.href.replace(/#.*$/, "");
     }
 
     localStorage.clear();
