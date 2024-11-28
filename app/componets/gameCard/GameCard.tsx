@@ -56,7 +56,7 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
     return (
       /opera/i.test(userAgent) ||
       /opr/i.test(userAgent) ||
-      /opx/.test(userAgent)
+      /opx/i.test(userAgent)
     );
   };
 
