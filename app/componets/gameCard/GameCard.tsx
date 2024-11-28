@@ -52,7 +52,11 @@ const GameCard = ({ name, image, game_id, color, userId }: GameCardProps) => {
 
   const isOperaOnIOS = () => {
     const userAgent = navigator.userAgent.toLowerCase();
-    return /opera/i.test(userAgent) || /opr/i.test(userAgent);
+    return (
+      /opera/i.test(userAgent) ||
+      /opr/i.test(userAgent) ||
+      /opios/.test(userAgent)
+    );
   };
 
   const openWindowHandler = async () => {
