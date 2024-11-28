@@ -5,6 +5,15 @@
  */
 @import "../../styles/mixins";
 
+@keyframes opacity-slow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .notificationWrapper {
   align-items: center;
   background: rgb(14 14 14 / 60%);
@@ -17,6 +26,7 @@
   top: 0;
   width: 100%;
   z-index: 999;
+  animation: opacity-slow 0.2s ease-in-out;
 
   .notification {
     align-items: center;
@@ -35,6 +45,7 @@
     max-width: 90vw;
     padding: 30px 50px 10px;
     width: 500px;
+    @include appearance-animation;
 
     .textBlock {
       align-items: center;
