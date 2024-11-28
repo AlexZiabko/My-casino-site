@@ -68,8 +68,9 @@ const Header = () => {
               <PortableText value={headData.sub_title} />
             ) : (
               <p>
-                Powering world-class casinos with cutting-edge games, unmatched
-                reliability, and seamless player experiences
+                Powering world-class casinos with cutting-edge games,
+                <br />
+                unmatched reliability, and seamless player experiences
               </p>
             )}
           </div>
