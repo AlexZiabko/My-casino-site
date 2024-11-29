@@ -7,10 +7,10 @@
 
 @keyframes opacity-slow {
   from {
-    opacity: 0;
+    background: rgb(14 14 14 / 0%);
   }
   to {
-    opacity: 1;
+    background: rgb(14 14 14 / 60%);
   }
 }
 
@@ -18,15 +18,14 @@
   align-items: center;
   background: rgb(14 14 14 / 60%);
   display: flex;
-  height: 100%;
   justify-content: center;
   left: 0;
-  max-height: 100vh;
+  height: 100vh;
   position: fixed;
   top: 0;
   width: 100%;
   z-index: 999;
-  animation: opacity-slow 0.2s ease-in-out;
+  animation: opacity-slow 0.5s ease-in-out;
 
   .notification {
     align-items: center;
